@@ -1527,7 +1527,7 @@ update_all() {
 
     # 获取版本（复用带重试的 helper；获取失败即中止，不再静默回退旧版）
     SYNC_VERSION=$(get_latest_version_from_github "ipevel/xnodeauto")
-    XBOARD_NODE_VERSION=$(get_latest_version_from_github "ipevel/Xboard-Node")
+    XBOARD_NODE_VERSION=$(get_latest_version_from_github "ipevel/nboard-node")
     if [[ -z "$SYNC_VERSION" || "$SYNC_VERSION" == "未知" || -z "$XBOARD_NODE_VERSION" || "$XBOARD_NODE_VERSION" == "未知" ]]; then
         echo "[ERR] 无法获取最新版本信息，中止更新（请检查网络或 GitHub API 访问）"
         return 1
@@ -1562,7 +1562,7 @@ update_all() {
         echo "  [OK] xboard-node 已是最新 ($xb_current)，跳过下载"
     else
         local xb_tmp; xb_tmp="$(mktemp /tmp/xboard-node.XXXXXX)"
-        if wget --timeout=300 -q --show-progress -O "$xb_tmp" "https://github.com/ipevel/Xboard-Node/releases/download/${XBOARD_NODE_VERSION}/xboard-node-linux-${ARCH_SUFFIX}" 2>&1 && is_valid_elf "$xb_tmp"; then
+        if wget --timeout=300 -q --show-progress -O "$xb_tmp" "https://github.com/ipevel/nboard-node/releases/download/${XBOARD_NODE_VERSION}/nboard-node-linux-${ARCH_SUFFIX}" 2>&1 && is_valid_elf "$xb_tmp"; then
             [ -f /usr/local/bin/xboard-node ] && cp -f /usr/local/bin/xboard-node /usr/local/bin/xboard-node.bak
             mv -f "$xb_tmp" /usr/local/bin/xboard-node
             chmod +x /usr/local/bin/xboard-node

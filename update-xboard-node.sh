@@ -8,7 +8,7 @@
 
 LOG_FILE="/var/log/xboard-node-update.log"
 XBOARD_NODE_BIN="/usr/local/bin/xboard-node"
-REPO_API="https://api.github.com/repos/ipevel/Xboard-Node/releases/latest"
+REPO_API="https://api.github.com/repos/ipevel/nboard-node/releases/latest"
 ARCH=$(uname -m)
 
 log() {
@@ -84,7 +84,7 @@ fi
 
 # ====== 下载并校验新版本（先下载成功再停止节点；下载失败不影响运行中的节点）======
 log "[1/4] 下载新版本..."
-DOWNLOAD_URL="https://github.com/ipevel/Xboard-Node/releases/download/${LATEST_VERSION}/xboard-node-linux-${ARCH_SUFFIX}"
+DOWNLOAD_URL="https://github.com/ipevel/nboard-node/releases/download/${LATEST_VERSION}/nboard-node-linux-${ARCH_SUFFIX}"
 
 # 下载到 mktemp 临时文件（防固定路径符号链接/TOCTOU 攻击）
 TMP_FILE="$(mktemp /tmp/xboard-node-new.XXXXXX)" || { log "[ERROR] 创建临时文件失败"; exit 1; }

@@ -156,7 +156,7 @@ xnode update        # 或进入菜单选「6. 更新脚本」
 ## 维护
 
 - 主仓库: https://github.com/ipevel/xnodeauto
-- 节点程序: https://github.com/ipevel/Xboard-Node
+- 节点程序: https://github.com/ipevel/nboard-node
 
 ## 鸣谢
 

@@ -144,7 +144,7 @@ fi
 show_step 2 9 "下载 xboard-node"
 
 show_info "获取最新版本..."
-XBOARD_NODE_VERSION=$(curl -sL --connect-timeout 5 --max-time 15 "https://api.github.com/repos/ipevel/Xboard-Node/releases/latest" \
+XBOARD_NODE_VERSION=$(curl -sL --connect-timeout 5 --max-time 15 "https://api.github.com/repos/ipevel/nboard-node/releases/latest" \
   | grep '"tag_name"' | head -1 | cut -d'"' -f4)
 
 if [ -z "$XBOARD_NODE_VERSION" ]; then
@@ -154,7 +154,7 @@ fi
 
 show_success "版本: $XBOARD_NODE_VERSION"
 
-DOWNLOAD_URL="https://github.com/ipevel/Xboard-Node/releases/download/${XBOARD_NODE_VERSION}/xboard-node-linux-${ARCH_SUFFIX}"
+DOWNLOAD_URL="https://github.com/ipevel/nboard-node/releases/download/${XBOARD_NODE_VERSION}/nboard-node-linux-${ARCH_SUFFIX}"
 
 if [ -f /usr/local/bin/xboard-node ]; then
     show_warn "xboard-node 已存在，跳过下载"
